@@ -18,16 +18,21 @@ The signed text writes `/` as `\/` [O], and re-serialising loses that, so the
 sample rejects a genuine event that contains a slash. Checking the raw body
 worked in live [O].
 
+`readWebhook` is in `node-client.md`.
+
 ```js
 import { readWebhook } from './chapa.mjs';
 
 app.post('/webhooks/chapa', express.raw({ type: '*/*' }), async (req, res) => {
-  const event = readWebhook(req.body, req.get('x-chapa-signature'), process.env.CHAPA_WEBHOOK_SECRET);
+  const event = readWebhook(req.body, req.get('x-chapa-signature'), 'YOUR_WEBHOOK_SECRET');
   if (!event) return res.sendStatus(401);
   await saveEvent(event);   // commit first; a worker then calls verify
   res.sendStatus(200);
 });
 ```
+
+Load the real key from an environment variable. Never write it out or ask for it
+in chat.
 
 Register this route before any `express.json()`, which would consume the body.
 

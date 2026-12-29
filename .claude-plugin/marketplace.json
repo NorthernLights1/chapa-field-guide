@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "chapa-field-guide",
-      "source": "./",
+      "source": "./plugins/chapa-field-guide",
       "description": "Unofficial field guide to integrating Chapa (Ethiopia)."
     }
   ]

@@ -29,19 +29,20 @@ claude plugin install chapa-field-guide@northernlights1
 Codex: run `codex plugin marketplace add NorthernLights1/chapa-field-guide`,
 then install it from `/plugins`.
 
-Any other agent: copy `skills/chapa-field-guide` into its skills folder.
+Any other agent: copy `plugins/chapa-field-guide/skills/chapa-field-guide` into its skills folder.
 
 Then ask, for example: "Add Chapa withdrawals to telebirr to my app."
 
 ## What it runs
 
-Nothing by itself: no hooks, no server, no telemetry. The example client calls
-only `api.chapa.co`, and only when you run it with your own key.
+Nothing by itself: no hooks, no server, no telemetry. The plugin is text
+only. The example client in `examples/node` calls only `api.chapa.co`, and only
+when you run it with your own key.
 
 Run its tests, which use no network:
 
 ```
-node --test skills/chapa-field-guide/scripts/chapa.test.mjs
+node --test examples/node/chapa.test.mjs
 ```
 
 ## Before you go live

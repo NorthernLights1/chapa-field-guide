@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { createChapa, formatETB, localPhone, parseETB, readWebhook } from './chapa.mjs';
 
@@ -77,4 +78,10 @@ test('deposit', async () => {
   assert.deepEqual(await v.verifyDeposit({ txRef: 'dp_1', amountCents: 2000 }),
     { state: 'success', amountCents: 2000, chargeCents: 50 });
   assert.equal((await v.verifyDeposit({ txRef: 'dp_1', amountCents: 9999 })).state, 'mismatch');
+});
+
+test('the copy in the skill matches this client', () => {
+  const read = (path) => readFileSync(new URL(path, import.meta.url), 'utf8');
+  const guide = read('../../plugins/chapa-field-guide/skills/chapa-field-guide/references/node-client.md');
+  assert.ok(guide.includes('```js\n' + read('./chapa.mjs') + '```\n'));
 });

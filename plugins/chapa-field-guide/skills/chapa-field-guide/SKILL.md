@@ -16,7 +16,7 @@ changed since. If something disagrees, tell the user and test it.
 - Sending money out: `references/payouts.md`
 - Webhook endpoint: `references/webhooks.md`
 - An odd error, test mode, or planning a launch: `references/findings.md`
-- Writing code: `scripts/chapa.mjs` is a tested Node client. Copy or port it.
+- Writing code: `references/node-client.md` has a tested Node client. Copy or port it.
 
 ## Calls
 
@@ -60,6 +60,7 @@ Read the fee section of the deposits or payouts file before writing amounts.
    transaction, under a row lock.
 5. Poll verify on a timer as well as taking webhooks. Webhooks get lost.
 6. Store money as integer cents. Never do float arithmetic on it.
-7. Keep keys in environment variables, out of the app, the repo and the logs.
+7. Load keys from server configuration. Keep them out of the app, the repo, the
+   logs and this chat.
 
 Do not run a live payment or payout unless the user asks for that exact one.
