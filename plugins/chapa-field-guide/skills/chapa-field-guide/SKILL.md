@@ -16,7 +16,7 @@ changed since. If something disagrees, tell the user and test it.
 - Sending money out: `references/payouts.md`
 - Webhook endpoint: `references/webhooks.md`
 - An odd error, test mode, or planning a launch: `references/findings.md`
-- Writing code: `references/node-client.md` has a tested Node client. Copy or port it.
+- Writing code: `references/client-rules.md`
 
 ## Calls
 

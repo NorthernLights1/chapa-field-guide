@@ -14,12 +14,6 @@ app and calls `api.chapa.co` with your own key.
 It is documentation: it makes no payments and connects to no account. It tells
 your agent not to run a live payment or payout unless you ask for that one.
 
-Install in Claude Code:
-
-```
-/plugin install chapa-field-guide --marketplace NorthernLights1/chapa-field-guide
-```
-
 ## Examples
 
 - "Add Chapa deposits to my Express app and credit each one only once."

@@ -13,28 +13,24 @@ Nothing was sent until it was on [O].
 Chapa's docs say either header is enough [D]. Do not accept `chapa-signature`
 alone: it is the same on every request, so it proves nothing about the body.
 
-**Verify the raw bytes.** Chapa's sample hashes `JSON.stringify(req.body)` [D].
-The signed text writes `/` as `\/` [O], and re-serialising loses that, so the
-sample rejects a genuine event that contains a slash. Checking the raw body
+**Verify the raw bytes.** Chapa's sample hashes the body after parsing it and
+writing it out again [D]. The signed text puts a backslash before each slash
+[O], and re-serialising loses that, so the sample rejects a genuine event that
+contains a slash. Checking the raw body
 worked in live [O].
 
-`readWebhook` is in `node-client.md`.
+Handle a request in this order:
 
-```js
-import { readWebhook } from './chapa.mjs';
+1. Read the raw body bytes. Register this route before any JSON body parser,
+   which would consume them.
+2. Refuse with `401` unless the header is 64 hex characters.
+3. Compute HMAC-SHA256 of the raw bytes with the secret hash and compare it to
+   the header in constant time. Refuse with `401` if it differs.
+4. Now parse the body. Take the event name and your ID, nothing else.
+5. Save the event and commit, then answer `200`. A worker then calls verify.
 
-app.post('/webhooks/chapa', express.raw({ type: '*/*' }), async (req, res) => {
-  const event = readWebhook(req.body, req.get('x-chapa-signature'), 'YOUR_WEBHOOK_SECRET');
-  if (!event) return res.sendStatus(401);
-  await saveEvent(event);   // commit first; a worker then calls verify
-  res.sendStatus(200);
-});
-```
-
-Load the real key from an environment variable. Never write it out or ask for it
-in chat.
-
-Register this route before any `express.json()`, which would consume the body.
+Load the secret from server configuration. Never write it out or ask for it in
+chat.
 
 ## Events
 

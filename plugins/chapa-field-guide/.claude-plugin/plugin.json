@@ -1,6 +1,6 @@
 {
   "name": "chapa-field-guide",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Unofficial field guide to integrating Chapa (Ethiopia): deposits, payouts, webhooks, and the behaviour we saw in live use.",
   "author": { "name": "Temesgen Gebrekidan", "email": "temesgen.gebrekidan@massivedynamic.dev", "url": "https://et.linkedin.com/in/temesgen-gebrekidan-080aa210a" },
   "homepage": "https://github.com/NorthernLights1/chapa-field-guide",

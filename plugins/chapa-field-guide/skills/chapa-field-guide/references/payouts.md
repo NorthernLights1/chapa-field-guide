@@ -78,4 +78,4 @@ charges about 1.94. Return the unused 1.06 to the customer's wallet after verify
 reports the real `charge`. Show the amount they will receive before they confirm.
 
 Under the default setting verify's `amount` equals what you sent. Under customers
-pay, `amount + charge` does; pass `feeFromTransfer: true` to `verifyPayout`.
+pay, `amount + charge` does.

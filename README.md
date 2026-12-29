@@ -15,7 +15,7 @@ is dated and marked as documented, observed or inferred.
 - Fees we saw, and the dashboard setting that can charge customers twice
 - Webhooks: which signature header to trust, and why to use the raw body
 - What test mode cannot tell you
-- A small Node client (18+, no dependencies) with tests
+- Rules for writing a safe client, and a small tested Node one in `examples/node`
 
 ## Install
 
