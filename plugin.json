@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "chapa-field-guide",
+  "version": "0.1.0",
+  "description": "Unofficial field guide to integrating Chapa (Ethiopia): deposits, payouts, webhooks, and the behaviour we saw in live use.",
+  "author": { "name": "Temesgen Gebrekidan", "email": "temesgen.gebrekidan@massivedynamic.dev", "url": "https://et.linkedin.com/in/temesgen-gebrekidan-080aa210a" },
+  "homepage": "https://github.com/NorthernLights1/chapa-field-guide",
+  "repository": "https://github.com/NorthernLights1/chapa-field-guide",
+  "license": "MIT",
+  "keywords": ["chapa", "ethiopia", "payments", "telebirr", "payouts", "webhooks"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Chapa Field Guide",
+        "shortDescription": "Unofficial Chapa help",
+        "longDescription": "Unofficial, free guide for developers adding Chapa payments in Ethiopia. Covers deposits, payouts, webhooks and testing, and says which facts are documented and which were observed. Not affiliated with Chapa.",
+        "developerName": "Temesgen Gebrekidan",
+        "websiteURL": "https://github.com/NorthernLights1/chapa-field-guide",
+        "supportURL": "https://github.com/NorthernLights1/chapa-field-guide/issues",
+        "privacyPolicyURL": "https://github.com/NorthernLights1/chapa-field-guide/blob/main/PRIVACY.md",
+        "logo": "./logo.svg",
+        "composerIcon": "./logo.svg"
+      }
+    }
+  }
+}

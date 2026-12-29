@@ -1,0 +1,12 @@
+{
+  "name": "northernlights1",
+  "description": "Free developer skills by Temesgen Gebrekidan.",
+  "owner": { "name": "Temesgen Gebrekidan" },
+  "plugins": [
+    {
+      "name": "chapa-field-guide",
+      "source": "./",
+      "description": "Unofficial field guide to integrating Chapa (Ethiopia)."
+    }
+  ]
+}
