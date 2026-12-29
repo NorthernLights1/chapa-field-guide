@@ -11,13 +11,20 @@ This plugin is text only: one skill with reference pages. It has no hooks,
 servers or scripts, and collects no data. The code it suggests runs in your own
 app and calls `api.chapa.co` with your own key.
 
+It is documentation: it makes no payments and connects to no account. It tells
+your agent not to run a live payment or payout unless you ask for that one.
+
 Install in Claude Code:
 
 ```
 /plugin install chapa-field-guide --marketplace NorthernLights1/chapa-field-guide
 ```
 
-Try: "Add Chapa withdrawals to telebirr to my app."
+## Examples
+
+- "Add Chapa deposits to my Express app and credit each one only once."
+- "Add withdrawals to telebirr through Chapa without risking a double payout."
+- "My Chapa webhook signature never matches. Find out why."
 
 Source, tests and issues: https://github.com/NorthernLights1/chapa-field-guide
 
